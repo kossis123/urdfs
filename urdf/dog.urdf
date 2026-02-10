@@ -1,0 +1,294 @@
+<?xml version="1.0"?>
+<robot name="dog">
+<material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+</material>
+<material name="grey">
+        <color rgba ="0.5 0.5 0.5 1"/>
+</material>
+<material name="green">
+<color rgba="0 1 0 1"/>
+</material>
+        <!-- <link name="world"/> -->
+        <!-- <joint name="base_link" type="fixed">
+                <parent link="world"/>
+                <child link="body"/>
+                <origin xyz="0 0 0.5" rpy="0 0 0"/>
+        </joint> -->
+        <link name="body">
+                <visual>
+                        <geometry>
+                            <box size="0.7 0.4 0.08"/>
+                        </geometry>
+                        <material name="black"/>
+                        <origin xyz="0 0 0 " rpy="0 0 0"/>
+                        </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.7 0.4 0.08"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="4"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <link name="leg1">
+                <visual>
+                        <geometry>
+                            <box size="0.05 0.05 0.2"/>
+                        </geometry>
+                        <material name="grey"/>
+                        <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.2"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.3"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="front1" type="revolute">
+                <parent link="body"/>
+                <child link="leg1"/>
+                <axis xyz="0 1 0"/>
+                <limit lower="-0.152" upper="0.330" effort="10" velocity="2"/>
+                <origin xyz="0.2 -0.225 -0.07" rpy="0 0.6 0"/>
+        </joint>
+        <link name="leg2">
+                <visual>
+                        <geometry>
+                            <box size="0.05 0.05 0.2"/>
+                        </geometry>
+                        <material name="grey"/>
+                        <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.2"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.3"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="rear1" type="revolute">
+                <parent link="body"/>
+                <child link="leg2"/>
+                <axis xyz="0 1 0"/>
+                <limit lower="-0.152" upper="0.330" effort="10" velocity="2"/>
+                <origin xyz="-0.2 -0.225 -0.07" rpy="0 0.6 0"/>
+        </joint>
+         <link name="leg3">
+                <visual>
+                        <geometry>
+                            <box size="0.05 0.05 0.2"/>
+                        </geometry>
+                        <material name="grey"/>
+                        <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.2"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.3"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="front2" type="revolute">
+                <parent link="body"/>
+                <child link="leg3"/>
+                <axis xyz="0 1 0"/>
+                <limit lower="-0.152" upper="0.330" effort="10" velocity="2"/>
+                <origin xyz="0.2 0.225 -0.07" rpy="0 0.6 0"/>
+        </joint>
+        <link name="leg4">
+                <visual>
+                        <geometry>
+                            <box size="0.05 0.05 0.2"/>
+                        </geometry>
+                        <material name="grey"/>
+                        <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.2"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.3"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="rear2" type="revolute">
+                <parent link="body"/>
+                <child link="leg4"/>
+                <axis xyz="0 1 0"/>
+                <limit lower="-0.152" upper="0.330" effort="10" velocity="2"/>
+                <origin xyz="-0.2 0.225 -0.07" rpy="0 0.6 0"/>
+        </joint>
+        <link name="lwr_leg1">
+                        <visual>
+                            <geometry>
+                                <box size="0.05 0.05 0.3"/>
+                            </geometry>
+                        <material name="grey"/>
+                        <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.3"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.25"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+            
+        </link>
+        <joint name="lower_joint1" type="fixed">
+                <parent link="leg1"/>
+                <child link="lwr_leg1"/>
+                <origin xyz="0.13 0 -0.098" rpy="0 -1.42 0"/>
+        </joint>
+        <link name="lwr_leg2">
+                <visual>
+                    <geometry>
+                        <box size="0.05 0.05 0.3"/>
+                    </geometry>
+                <material name="grey"/>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.3"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.25"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="lower_joint2" type="fixed">
+                <parent link="leg2"/>
+                <child link="lwr_leg2"/>
+                <origin xyz="0.13 0 -0.088" rpy="0 1.67 0"/>
+        </joint>
+        <link name="lwr_leg3">
+                <visual>
+                    <geometry>
+                        <box size="0.05 0.05 0.3"/>
+                    </geometry>
+                <material name="grey"/>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.3"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.25"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="lower_joint3" type="fixed">
+                <parent link="leg3"/>
+                <child link="lwr_leg3"/>
+                <origin xyz="0.1301 0 -0.088" rpy=" 0 -1.5 0 "/>
+        </joint>
+        <link name="lwr_leg4">
+                <visual>
+                    <geometry>
+                        <box size="0.05 0.05 0.3"/>
+                    </geometry>
+                <material name="grey"/>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                </visual>
+                        <collision>
+                                        <geometry>
+                                                <box size= "0.05 0.05 0.3"/>
+                                        </geometry>
+                        </collision>
+                        <inertial>
+                                <mass value="0.25"/>
+                                <inertia 
+                                ixx="0.06"
+                                iyy="0.06"
+                                izz="0.06"
+                                ixy="0"
+                                ixz="0"
+                                iyz="0"/>
+
+                        </inertial>
+        </link>
+        <joint name="lower_joint4" type="fixed">
+                <parent link="leg4"/>
+                <child link="lwr_leg4"/>
+                <origin xyz="0.1301 0 -0.088" rpy=" 0 -1.5 0"/>
+                
+        </joint>
+
+</robot>

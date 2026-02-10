@@ -1,0 +1,205 @@
+<?xml version="1.0"?>
+<robot name="cubesat">
+
+  <!-- Material -->
+  <material name="blue">
+    <color rgba="0 0 0.8 1"/>
+  </material>
+  <material name="grey">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+  <material name="yellow">
+    <color rgba="1 0 1 1"/>
+  </material>
+  <material name="green">
+    <color rgba="0 1 0 1"/>
+  </material>
+  <material name="white">
+    <color rgba="1 1 1 1"/>
+  </material>
+  <material name="cubesat1">
+    <color rgba="1 1 0 1"/>
+  </material>
+
+  <!-- Base cube -->
+  <link name="world"/>
+
+  <!-- Base plate -->
+  <link name="base_plate">
+    <visual>
+      <geometry>
+        <box size="0.5 0.3 0.05"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="cube1" type="fixed">
+    <parent link="world"/>
+    <child link="base_plate"/>
+    <origin xyz="0 0 0.3" rpy="0 1.57 0"/>
+  </joint>
+
+  <!-- Rotating base cylinder -->
+  <link name="b1">
+    <visual>
+      <geometry> 
+        <cylinder radius="0.1" length="0.025"/>
+      </geometry>
+      <origin xyz="0 0 0.0125" rpy="0 0 0"/>
+    </visual>
+  </link>
+
+  <joint name="joint2" type="continuous">
+    <parent link="base_plate"/>
+    <child link="b1"/>
+    <origin xyz="0 0 0.025" rpy="0 0 0"/> <!-- half cylinder height -->
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="arm1">
+    <visual>
+        <geometry>
+            <box size="0.05 0.05 0.4"/>
+        </geometry>
+        <origin xyz="0 0 0.2" rpy="0 0 0"/>
+        <material name="grey"/>
+    </visual>
+  </link>
+  <joint name="joint3" type="revolute">
+    <parent link="b1"/>
+    <child link="arm1"/>
+    <axis xyz="0 1 0"/>
+    <origin xyz="0 0 0.025" rpy="0 0 0"/>
+    <limit lower="-0.891" upper="0.348" effort="10" velocity="2"/>
+  </joint>
+  <link name="arm2">
+    <visual>
+        <geometry>
+            <box size="0.4 0.05 0.05"/>
+        </geometry>
+        <origin xyz="-0.15 0.05 0" rpy="0 0 0"/>
+        <material name="green"/>
+    </visual>
+  </link>
+  <joint name="joint4" type="revolute">
+    <parent link="arm1"/>
+    <child link="arm2"/>
+    <origin xyz="0 0 0.35" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.1" upper="0.9" effort="10" velocity="2"/>
+  </joint>
+  <link  name="arm3">
+    <visual>
+        <geometry>
+            <box size ="0.4 0.05 0.05"/>
+        </geometry>
+        <origin xyz="-0.15 0 0" rpy="0 0 0"/>
+        <material name="yellow"/>
+    </visual>
+  </link>
+  <joint name="joint5" type="revolute">
+    <parent link="arm2"/>
+    <child link="arm3"/>
+    <origin xyz="-0.35 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="-0.5" effort="10" velocity ="2"/>
+  </joint>
+
+  <link name="arm4" >
+    <visual>
+        <geometry>
+        <box size="0.05 0.05 0.1"/>
+        </geometry>
+        <origin xyz="0 0 -0.03" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <joint name="joint6" type="continuous">
+    <parent link="arm3"/>
+    <child link="arm4"/>
+    <origin xyz="-0.3 0.05 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <link name="arm5">
+    <visual>
+        <geometry>
+            <box size="0.3 0.2 0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy=" 0 0 0"/>
+        <material name="white"/>
+    </visual>
+  </link>
+  <joint name="joint7" type="continuous">
+    <parent link="arm4"/>
+    <child link="arm5"/>
+    <origin xyz="0 0.125 -0.1" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="arm6">
+    <visual>
+    <geometry>
+        <cylinder radius="0.01" length="0.05"/>
+    </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <joint name="sup1" type="fixed">
+    <parent link="arm5"/>
+    <child link='arm6'/>
+    <origin xyz="0.13 -0.09 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="arm7">
+    <visual>
+        <geometry>
+            <cylinder radius="0.01"  length ="0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </visual>
+    </link>
+    <joint name="sup2" type="fixed">
+    <parent link="arm5"/>
+    <child link='arm7'/>
+    <origin xyz="-0.13 -0.09 -0.05" rpy="0 0 0"/>
+  </joint>
+
+  <link name="arm8">
+    <visual>
+        <geometry>
+            <cylinder radius="0.01"  length ="0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </visual>
+    </link>
+  <joint name="sup3" type="fixed">
+    <parent link="arm5"/>
+    <child link="arm8"/>
+    <origin xyz="-0.13 0.09 -0.05" rpy="0 0 0"/>
+  </joint>
+   <link name="arm9">
+    <visual>
+        <geometry>
+            <cylinder radius="0.01"  length ="0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </visual>
+    </link>
+  <joint name="sup4" type="fixed">
+    <parent link="arm5"/>
+    <child link="arm9"/>
+    <origin xyz="0.13 0.09 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="cubesat">
+    <visual>
+        <geometry>
+            <box size="0.5 1.5 0.4"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="cubesat1"/>
+    </visual>
+  </link>
+  <joint name="prototype" type="fixed">
+    <parent link="base_plate"/>
+    <child link="cubesat"/>
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+  </joint>
+  </robot>
